@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
 import "./exhibition.css";
+import "./portfolio-layout.css";
 
 const forum = localFont({
   src: "./fonts/Forum-Regular.ttf",

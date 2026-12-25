@@ -20,11 +20,7 @@ export function PortfolioEnhancements() {
     const redirectLegacyProject = () => {
       const match = /^#p-(sumadhura|oceanus|dsjaks|dnr)$/.exec(window.location.hash);
       if (match && window.location.pathname === "/") window.location.replace(`/projects/${match[1]}`);
-      const studioAnchors = ["#experience", "#background"];
       const collectionAnchors: Record<string, string> = { "#other-renders": "other-renders", "#nail-salon": "nail-salon" };
-      if (window.location.pathname === "/" && studioAnchors.includes(window.location.hash)) {
-        window.location.replace(`/studio${window.location.hash}`);
-      }
       const collection = collectionAnchors[window.location.hash];
       if (window.location.pathname === "/" && collection) window.location.replace(`/collections/${collection}`);
     };
