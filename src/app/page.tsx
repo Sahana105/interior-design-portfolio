@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ProjectCollection } from "@/components/project-collection";
 import type { PortfolioCardData } from "@/components/project-card";
 import { PortfolioEnhancements } from "@/components/portfolio-enhancements";
@@ -26,7 +25,6 @@ const works: PortfolioCardData[] = [
 ];
 
 export default function Home() {
-  const opening = featuredProjects.find((project) => project.slug === "dnr")!;
   return (
     <>
       <SiteHeader />
@@ -39,17 +37,11 @@ export default function Home() {
             <p className="pf-intro-description">Thoughtful spaces, personal living. Residential interiors shaped around the people who live in them.</p>
             <a className="ex-text-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
           </div>
-          <figure className="pf-intro-image">
-            <Link aria-label="View DNR Arista project" href="/projects/dnr">
-              <Image alt={opening.coverAlt} fill loading="eager" sizes="(max-width: 760px) 100vw, 58vw" src={opening.coverImage} />
-            </Link>
-            <figcaption className="ex-label">DNR Arista · Living &amp; Pooja</figcaption>
-          </figure>
         </section>
         <section className="pf-about ex-shell" id="about" aria-labelledby="about-title">
           <h2 className="pf-section-title" id="about-title">About</h2>
           <div className="pf-about-content">
-            <Image alt={portrait.alt} height={portrait.height} sizes="90px" src={portrait.src} width={portrait.width} />
+            <Image alt={portrait.alt} height={portrait.height} sizes="(max-width: 760px) 36vw, 240px" src={portrait.src} width={portrait.width} />
             <p>Results-driven Interior Design professional with 2 years of end-to-end client experience.</p>
           </div>
         </section>
