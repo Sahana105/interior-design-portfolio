@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { Forum } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const forum = Forum({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-forum",
   display: "swap",
 });
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang="en" className={forum.variable}>
       <body>{children}</body>
     </html>
   );
