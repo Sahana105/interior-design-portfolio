@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PortfolioEnhancements } from "@/components/portfolio-enhancements";
 import { ImageExhibition } from "@/components/image-exhibition";
+import { ProjectPagination } from "@/components/project-pagination";
 
 export const instant = false;
 
@@ -42,10 +43,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           <div className="ex-room-heading"><span className="ex-label">Gallery</span><h2>{collection.name}</h2></div>
           <ImageExhibition drawings={slug === "nail-salon"} images={collection.images} />
         </section>
-        <nav aria-label="More collections" className="ex-case-pagination">
-          <Link href="/#projects"><span className="ex-label">← Return</span><strong>Project index</strong></Link>
-          {collections.filter((item) => item.slug !== slug).map((item) => <Link href={`/collections/${item.slug}`} key={item.slug}><span className="ex-label">Next collection →</span><strong>{item.name}</strong></Link>)}
-        </nav>
+        <ProjectPagination href={`/collections/${slug}`} />
       </main>
       <PortfolioEnhancements />
       <SiteFooter />

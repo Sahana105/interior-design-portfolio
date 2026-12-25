@@ -26,11 +26,11 @@ export function ProjectCard({ project, index }: { project: PortfolioCardData; in
         <span aria-hidden="true" className="ex-image-arrow">↗</span>
       </Link>
       <div className="ex-project-info">
-        <span className="ex-label">{String(index + 1).padStart(2, "0")} / {project.meta}</span>
+        <span className="ex-label">{String(index + 1).padStart(2, "0")} / {project.category}</span>
         <h3><Link href={project.href}>{project.name}</Link></h3>
         <p>{project.count}</p>
         <Link className="ex-text-link" href={project.href}>View project <span aria-hidden="true">↗</span></Link>
-        {project.preview && <div aria-hidden="true" className="ex-project-preview"><Image alt="" fill sizes="200px" src={project.preview.src} /></div>}
+        {project.preview && <Link aria-label={`Explore ${project.name} gallery`} className="ex-project-preview" href={project.href}><Image alt={project.preview.alt} fill sizes="(max-width: 760px) 35vw, 22vw" src={project.preview.src} /></Link>}
       </div>
     </article>
   );

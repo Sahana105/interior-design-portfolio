@@ -15,6 +15,36 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("intro");
+  const isDetail = pathname.startsWith("/projects/") || pathname.startsWith("/collections/");
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let frame = 0;
+    const update = () => {
+      const marker = window.innerHeight * .32;
+      let current = "intro";
+      for (const link of links) {
+        const section = document.getElementById(link.section);
+        if (section && section.getBoundingClientRect().top <= marker) current = link.section;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = "contact";
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+    };
+  }, [pathname]);
   useEffect(() => {
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", close);
@@ -28,7 +58,7 @@ export function SiteHeader() {
         <button aria-controls="ex-navigation" aria-expanded={open} className="ex-menu" onClick={() => setOpen(!open)} type="button">{open ? "Close −" : "Menu +"}</button>
         <nav aria-label="Primary" className={open ? "ex-nav is-open" : "ex-nav"} id="ex-navigation">
           <ul>{links.map((link) => (
-            <li key={link.href}><Link aria-current={(link.section === "projects" && (pathname.startsWith("/projects/") || pathname.startsWith("/collections/"))) ? "page" : undefined} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link></li>
+            <li key={link.href}><Link aria-current={(isDetail ? link.section === "projects" : active === link.section) ? "location" : undefined} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link></li>
           ))}</ul>
         </nav>
       </div>

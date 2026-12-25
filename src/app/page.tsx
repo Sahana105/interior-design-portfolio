@@ -4,7 +4,7 @@ import type { PortfolioCardData } from "@/components/project-card";
 import { PortfolioEnhancements } from "@/components/portfolio-enhancements";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { featuredProjects, portrait, workExperience } from "@/content/projects";
+import { featuredProjects, portrait } from "@/content/projects";
 import { collections } from "@/content/collections";
 
 const works: PortfolioCardData[] = [
@@ -33,24 +33,27 @@ export default function Home() {
           <div className="pf-intro-copy">
             <span className="ex-label">Introduction</span>
             <h1 id="intro-title">Ambika G</h1>
-            <p>Residential Interior Designer · Bengaluru</p>
-            <p className="pf-intro-description">Thoughtful spaces, personal living. Residential interiors shaped around the people who live in them.</p>
+            <p>Interior Designer · Bengaluru</p>
+            <p className="pf-intro-statement">Thoughtful spaces, personal living.</p>
+            <p className="pf-intro-description">Residential interiors shaped around the people who live in them.</p>
             <a className="ex-text-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
           </div>
+          <div aria-hidden="true" className="pf-intro-mark"><span /><span /><span /></div>
         </section>
         <section className="pf-about ex-shell" id="about" aria-labelledby="about-title">
-          <h2 className="pf-section-title" id="about-title">About</h2>
+          <figure className="pf-portrait">
+            <Image alt={portrait.alt} height={portrait.height} sizes="(max-width: 600px) 80vw, 360px" src={portrait.src} width={portrait.width} />
+          </figure>
           <div className="pf-about-content">
-            <Image alt={portrait.alt} height={portrait.height} sizes="(max-width: 760px) 36vw, 240px" src={portrait.src} width={portrait.width} />
+            <span className="ex-label">The designer</span>
+            <h2 className="pf-section-title" id="about-title">About</h2>
             <p>Results-driven Interior Design professional with 2 years of end-to-end client experience.</p>
           </div>
         </section>
         <section className="pf-experience ex-shell" id="experience" aria-labelledby="experience-title">
           <h2 className="pf-section-title" id="experience-title">Work Experience</h2>
           <div className="pf-jobs">
-            {[{ company: "Truww Interiors", dates: "August 2026 – Present" }, ...workExperience].map((job) => (
-              <div className="pf-job" key={job.company}><h3>{job.company}</h3><p>{job.dates}</p></div>
-            ))}
+            <div className="pf-job"><h3>Truww Interiors</h3><p>August 2026 – Present</p></div>
           </div>
         </section>
         <section className="pf-projects ex-index ex-shell" id="projects" aria-labelledby="projects-title">

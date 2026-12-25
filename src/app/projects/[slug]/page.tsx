@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <>
       <SiteHeader />
-      <main><ProjectDetailTemplate index={index} project={featuredProjects[index]} nextProject={featuredProjects[(index + 1) % featuredProjects.length]} previousProject={featuredProjects[(index + featuredProjects.length - 1) % featuredProjects.length]} /></main>
+      <main><ProjectDetailTemplate index={index} project={featuredProjects[index]} /></main>
       <PortfolioEnhancements />
       <SiteFooter />
     </>

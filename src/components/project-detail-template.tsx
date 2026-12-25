@@ -4,12 +4,11 @@ import { ViewTransition } from "react";
 import type { PortfolioProject } from "@/content/projects";
 import { ImageExhibition } from "./image-exhibition";
 import { SurfaceExplorer } from "./surface-explorer";
+import { ProjectPagination } from "./project-pagination";
 
-export function ProjectDetailTemplate({ project, index, nextProject, previousProject }: {
+export function ProjectDetailTemplate({ project, index }: {
   project: PortfolioProject;
   index: number;
-  nextProject: PortfolioProject;
-  previousProject: PortfolioProject;
 }) {
   return (
     <article className="ex-case ex-shell">
@@ -36,10 +35,7 @@ export function ProjectDetailTemplate({ project, index, nextProject, previousPro
         </section>
       ))}
       <SurfaceExplorer images={project.gallery} projectName={project.name} />
-      <nav aria-label="More projects" className="ex-case-pagination">
-        <Link href={`/projects/${previousProject.slug}`}><span className="ex-label">← Previous project</span><strong>{previousProject.name}</strong></Link>
-        <Link href={`/projects/${nextProject.slug}`}><span className="ex-label">Next project →</span><strong>{nextProject.name}</strong></Link>
-      </nav>
+      <ProjectPagination href={`/projects/${project.slug}`} />
     </article>
   );
 }
