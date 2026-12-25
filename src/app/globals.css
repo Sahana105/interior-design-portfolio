@@ -138,6 +138,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem
 .detail{display:none}.detail:target{display:block}.detail:target~.home{display:none}
 .chips{display:flex}
 .chips button{cursor:pointer}
+.hero-art{margin:0;min-width:0;position:relative}
+.hero-art-image{position:relative;overflow:hidden;aspect-ratio:5/4;background:#ded2c2}
+.hero-art-image img{object-fit:cover}
+.hero-art figcaption{display:flex;justify-content:space-between;gap:1rem;padding-top:.8rem;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.hero .wrap:has(.hero-art){align-items:center}
+.credentials{background:#f3ece2;color:var(--ink)}
+.credentials-grid{display:grid;gap:clamp(40px,7vw,110px);grid-template-columns:minmax(0,1fr)}
+.credential-list{margin-top:clamp(24px,4vw,56px)}
+.credential{padding:1.35rem 0;border-top:1px solid var(--line)}
+.credential h3,.credential h4{font:400 clamp(1.4rem,2.4vw,2.1rem)/1.15 var(--serif);margin:0 0 .35rem}
+.credential p,.credential ul{margin:.4rem 0 0}
+.credential ul{padding-left:1.2rem}
+.credential-date,.credential-company{color:#765044}
+.credential-date{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.skills-heading{font:400 clamp(1.8rem,4vw,3.2rem)/1.1 var(--serif);margin:2.5rem 0 1rem}
+@media(min-width:900px){.hero .wrap:has(.hero-art){grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.credentials-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media(max-width:899px){.hero-art-image{aspect-ratio:16/10}.hero-art{margin-top:1rem}}
+/* Warm plaster, terracotta and dark espresso inspired by the reference. */
+:root{--bg:#f8f4ec;--ink:#302821;--ac:#a3513c;--sg:#a3513c;--line:rgba(48,40,33,.19)}
+header{background:rgba(248,244,236,.95)}
+.about{background:#854936;color:var(--bg)}
+.ph{background:#854936}
+.exp{background:#302821;color:var(--bg)}
+.about .eyebrow,.about h2 em,.about .big,.about .big small{color:var(--bg)}
+.exp .tool span,.exp .pill i,.exp .tool:hover{color:#e2b59c}
+.eyebrow,.role,.cgo,.f figcaption,.rh span,.dmeta,.nextp small{color:#87452f}
+.about .eyebrow,.exp .eyebrow{color:var(--bg)}
 .cols .im img{height:auto}
 img{height:auto}.im img{height:100%}
 .lb img{height:auto}

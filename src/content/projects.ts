@@ -100,5 +100,25 @@ export const studioProfile = {
   focus: "Client experience · Design development · Execution coordination",
 };
 
+export const workExperience = [
+  { role: "Interior Designer", company: "Livspace", dates: "Nov 2024 – May 2026", details: ["Managed end-to-end residential interior projects from concept to handover.", "Led client interactions, design development, vendor coordination, and issue resolution."] },
+  { role: "Design & Documentation", company: "Raa Design Studio", dates: "Apr 2024 – Aug 2024", details: ["Prepared working drawings and project documentation for residential and commercial spaces.", "Assisted with site coordination and quality checks."] },
+  { role: "Interior Design Intern", company: "Nuemorph Architects & Interior Designers", dates: "Oct 2023 – Feb 2024", details: ["Created working drawings, mood boards, and preliminary design concepts.", "Assisted in material sourcing and space planning."] },
+  { role: "Civil Intern", company: "SB Associates", dates: "Sep 2021 – Oct 2021", details: ["Assisted in residential planning and building layout development."] },
+];
+
+export const education = [
+  { degree: "BE Civil Engineering", institution: "BLDEA’s V P Dr P G Halakatti College of Engineering & Technology, Vijayapura", dates: "Aug 2018 – July 2022" },
+  { degree: "Diploma in Interior Designing", institution: "Sri Bhagawan Mahavir Jain University Centre for Design, Bangalore", dates: "Sep 2022 – Oct 2023" },
+];
+
+export const professionalSkills = [
+  { title: "Sales & Client Management", description: "Client consultation, requirement gathering, proposal presentation, objection handling, escalation management" },
+  { title: "Design Skills", description: "Space planning, colour coordination, material selection, furniture layout, aesthetic curation, mood boarding" },
+  { title: "Software & Tools", description: "AutoCAD 2D, Cohoom, SketchUp, Enscape, MS Office" },
+];
+
+export const languages = ["English", "Kannada", "Hindi"];
+
 export const heroDisclaimer =
   "This illustrative image is for reference purposes only and may not be an accurate representation of products used. Please refer to drawings for specific sizes and dimensions, and samples for colours and finishes.";
