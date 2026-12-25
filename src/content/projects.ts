@@ -101,10 +101,11 @@ export const studioProfile = {
 };
 
 export const workExperience = [
-  { role: "Interior Designer", company: "Livspace", dates: "Nov 2024 – May 2026", details: ["Managed end-to-end residential interior projects from concept to handover.", "Led client interactions, design development, vendor coordination, and issue resolution."] },
-  { role: "Design & Documentation", company: "Raa Design Studio", dates: "Apr 2024 – Aug 2024", details: ["Prepared working drawings and project documentation for residential and commercial spaces.", "Assisted with site coordination and quality checks."] },
-  { role: "Interior Design Intern", company: "Nuemorph Architects & Interior Designers", dates: "Oct 2023 – Feb 2024", details: ["Created working drawings, mood boards, and preliminary design concepts.", "Assisted in material sourcing and space planning."] },
-  { role: "Civil Intern", company: "SB Associates", dates: "Sep 2021 – Oct 2021", details: ["Assisted in residential planning and building layout development."] },
+  { role: "", company: "Truww Interiors", dates: "August 2026 – Present", details: [] },
+  { role: "Interior Designer", company: "Livspace", dates: "November 2024 – May 2026", details: ["Managed end-to-end residential interior projects from concept to handover.", "Led client interactions, design development, vendor coordination, and issue resolution."] },
+  { role: "Design & Documentation", company: "Raa Design Studio", dates: "April 2024 – August 2024", details: ["Prepared working drawings and project documentation for residential and commercial spaces.", "Assisted with site coordination and quality checks."] },
+  { role: "Interior Design Intern", company: "Nuemorph Architects & Interior Designers", dates: "October 2023 – February 2024", details: ["Created working drawings, mood boards, and preliminary design concepts.", "Assisted in material sourcing and space planning."] },
+  { role: "Civil Intern", company: "SB Associates", dates: "September 2021 – October 2021", details: ["Assisted in residential planning and building layout development."] },
 ];
 
 export const education = [
