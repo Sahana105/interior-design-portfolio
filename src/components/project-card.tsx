@@ -9,6 +9,7 @@ export type PortfolioCardData = {
   coverImage: string;
   coverAlt: string;
   href: string;
+  category: "Residential" | "Commercial" | "Other Works";
 };
 
 export function ProjectCard({ project, index }: { project: PortfolioCardData; index: number }) {

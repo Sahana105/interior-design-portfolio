@@ -9,10 +9,18 @@ export function PortfolioEnhancements() {
   const [images, setImages] = useState<LightboxImage[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const active = activeIndex === null ? null : images[activeIndex];
 
   useEffect(() => {
     const root = document.documentElement;
+    const redirectLegacyProject = () => {
+      const match = /^#p-(sumadhura|oceanus|dsjaks|dnr)$/.exec(window.location.hash);
+      if (match && window.location.pathname === "/") window.location.replace(`/projects/${match[1]}`);
+    };
+    redirectLegacyProject();
+    window.addEventListener("hashchange", redirectLegacyProject);
     root.classList.add("js");
     const menu = document.querySelector<HTMLInputElement>("#mt");
     const closeMenuAfterNavigation = (event: MouseEvent) => {
@@ -26,9 +34,11 @@ export function PortfolioEnhancements() {
     const openImage = (event: MouseEvent) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".im[data-lightbox-src]");
       if (!button) return;
-      const galleryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".im[data-lightbox-src]"));
+      const gallery = button.closest(".room, .cols, .sheets") ?? document;
+      const galleryButtons = Array.from(gallery.querySelectorAll<HTMLButtonElement>(".im[data-lightbox-src]"));
       const index = galleryButtons.indexOf(button);
       if (index < 0) return;
+      triggerRef.current = button;
       setImages(galleryButtons.map((galleryButton) => ({
         src: galleryButton.dataset.lightboxSrc ?? "",
         alt: galleryButton.querySelector("img")?.alt ?? "Portfolio image",
@@ -55,6 +65,7 @@ export function PortfolioEnhancements() {
         observer.disconnect();
         document.removeEventListener("click", closeMenuAfterNavigation);
         document.removeEventListener("click", openImage);
+        window.removeEventListener("hashchange", redirectLegacyProject);
         root.classList.remove("js", "rvo");
       };
     }
@@ -63,29 +74,46 @@ export function PortfolioEnhancements() {
     return () => {
       document.removeEventListener("click", closeMenuAfterNavigation);
       document.removeEventListener("click", openImage);
+      window.removeEventListener("hashchange", redirectLegacyProject);
       root.classList.remove("js", "rvo");
     };
   }, []);
 
   useEffect(() => {
     if (activeIndex === null) return;
-    closeRef.current?.focus();
     const handleKeydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveIndex(null);
-      if (event.key === "ArrowRight") setActiveIndex((current) => current === null ? null : (current + 1) % images.length);
-      if (event.key === "ArrowLeft") setActiveIndex((current) => current === null ? null : (current + images.length - 1) % images.length);
+      if (event.key === "ArrowRight") { event.preventDefault(); setActiveIndex((current) => current === null ? null : (current + 1) % images.length); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); setActiveIndex((current) => current === null ? null : (current + images.length - 1) % images.length); }
+      if (event.key === "Tab") {
+        const buttons = Array.from(dialogRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+        const first = buttons[0];
+        const last = buttons.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     };
     document.addEventListener("keydown", handleKeydown);
-    return () => document.removeEventListener("keydown", handleKeydown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", handleKeydown); document.body.style.overflow = previousOverflow; };
   }, [activeIndex, images.length]);
+
+  const isOpen = activeIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    closeRef.current?.focus();
+    return () => { triggerRef.current?.focus(); };
+  }, [isOpen]);
 
   return (
     <>
       {active && (
-        <div aria-label="Image viewer" aria-modal="true" className="lb" onClick={(event) => event.target === event.currentTarget && setActiveIndex(null)} role="dialog">
+        <div aria-label="Image viewer" aria-modal="true" className="lb" onClick={(event) => event.target === event.currentTarget && setActiveIndex(null)} ref={dialogRef} role="dialog">
           <button aria-label="Close image viewer" className="x" onClick={() => setActiveIndex(null)} ref={closeRef} type="button">×</button>
           <button aria-label="Previous image" className="pv" onClick={() => setActiveIndex((activeIndex! + images.length - 1) % images.length)} type="button">‹</button>
           <Image alt={active.alt} height={active.height} priority sizes="100vw" src={active.src} width={active.width} />
+          <p className="lightbox-caption" aria-live="polite">{active.alt} · {activeIndex! + 1} / {images.length}</p>
           <button aria-label="Next image" className="nx" onClick={() => setActiveIndex((activeIndex! + 1) % images.length)} type="button">›</button>
         </div>
       )}

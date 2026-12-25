@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./editorial.css";
 
 const forum = localFont({
   src: "./fonts/Forum-Regular.ttf",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={forum.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={forum.variable}>
       <body>{children}</body>
     </html>
   );

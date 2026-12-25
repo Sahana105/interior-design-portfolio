@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ProjectCard, type PortfolioCardData } from "@/components/project-card";
-import { ProjectDetailTemplate } from "@/components/project-detail-template";
+import type { PortfolioCardData } from "@/components/project-card";
+import { ProjectCollection } from "@/components/project-collection";
 import { PortfolioEnhancements } from "@/components/portfolio-enhancements";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -29,7 +29,8 @@ const portfolioCards: PortfolioCardData[] = [
       count,
       coverImage: project.coverImage,
       coverAlt: project.coverAlt,
-      href: `#p-${project.slug}`,
+      href: `/projects/${project.slug}`,
+      category: "Residential" as const,
     };
   }),
   {
@@ -40,7 +41,8 @@ const portfolioCards: PortfolioCardData[] = [
     count: "8 renders",
     coverImage: otherRendersCover.src,
     coverAlt: otherRendersCover.alt,
-    href: "#other",
+    href: "#other-renders",
+    category: "Other Works",
   },
   {
     slug: "nail-salon",
@@ -50,7 +52,8 @@ const portfolioCards: PortfolioCardData[] = [
     count: "12 sheets",
     coverImage: nailSalonCover.src,
     coverAlt: nailSalonCover.alt,
-    href: "#other",
+    href: "#nail-salon",
+    category: "Commercial",
   },
 ];
 
@@ -59,22 +62,13 @@ export default function Home() {
     <>
       <SiteHeader />
       <main>
-        {featuredProjects.map((project, index) => (
-          <ProjectDetailTemplate
-            index={index}
-            key={project.slug}
-            nextProject={featuredProjects[(index + 1) % featuredProjects.length]}
-            project={project}
-          />
-        ))}
-
         <div className="home" id="top">
-          <section className="hero">
+          <section className="hero cinematic-hero">
             <div className="wrap">
               <div className="hero-copy">
                 <div className="role">Residential Interior Designer · Bengaluru</div>
-                <h1>Ambika<br /><em>G.</em></h1>
-                <p className="lead">Homes shaped around the people who live in them — from the first brief to the final drawing.</p>
+                <h1>Ambika <em>G.</em></h1>
+                <p className="lead">Thoughtful spaces, personal living. Residential interiors shaped around the people who live in them.</p>
                 <a className="btn" href="#projects">Explore Projects <b aria-hidden="true">→</b></a>
               </div>
               <figure className="hero-art">
@@ -120,9 +114,7 @@ export default function Home() {
                 <div><div className="eyebrow">Portfolio</div><h2>Projects</h2></div>
                 <p>Room-by-room renders and working drawings from residential projects in Bengaluru.</p>
               </div>
-              <div className="pgrid">
-                {portfolioCards.map((project, index) => <ProjectCard index={index} key={project.slug} project={project} />)}
-              </div>
+              <ProjectCollection projects={portfolioCards} />
               <div className="more"><a className="btn ghost" href="#other">Other works <b aria-hidden="true">↓</b></a></div>
             </div>
           </section>
@@ -133,15 +125,15 @@ export default function Home() {
                 <div><div className="eyebrow">Other Works</div><h2>Renders &amp; <em>a salon</em></h2></div>
                 <p>Additional residential renders, and a nail salon project developed through plans, elevations and 3D views.</p>
               </div>
-              <div className="sub"><span>i</span><h3>Other renders</h3></div>
+              <div className="sub" id="other-renders"><span>i</span><h3>Other renders</h3></div>
               <div className="cols">
                 {otherRenders.map((image) => (
                   <div className="rv" key={image.src}>
-                    <figure className="f"><button aria-label={`View ${image.alt}`} className="im" data-lightbox-height={image.height} data-lightbox-src={image.src} data-lightbox-width={image.width} type="button"><Image alt={image.alt} fill loading="lazy" sizes="(max-width: 619px) 100vw, (max-width: 1099px) 45vw, 30vw" src={image.src} /></button></figure>
+                    <figure className="f"><button aria-label={`View ${image.alt}`} className="im" style={{ aspectRatio: `${image.width} / ${image.height}` }} data-lightbox-height={image.height} data-lightbox-src={image.src} data-lightbox-width={image.width} type="button"><Image alt={image.alt} fill loading="lazy" sizes="(max-width: 619px) 100vw, (max-width: 1099px) 45vw, 30vw" src={image.src} /></button></figure>
                   </div>
                 ))}
               </div>
-              <div className="sub"><span>ii</span><h3>Nail salon</h3></div>
+              <div className="sub" id="nail-salon"><span>ii</span><h3>Nail salon</h3></div>
               <div className="sheets">
                 {nailSalonGallery.map((image) => (
                   <div className="rv" key={image.src}>
