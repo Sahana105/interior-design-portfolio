@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type LightboxImage = { src: string; alt: string; width: number; height: number };
 
 export function PortfolioEnhancements() {
+  const pathname = usePathname();
   const [images, setImages] = useState<LightboxImage[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -18,6 +20,13 @@ export function PortfolioEnhancements() {
     const redirectLegacyProject = () => {
       const match = /^#p-(sumadhura|oceanus|dsjaks|dnr)$/.exec(window.location.hash);
       if (match && window.location.pathname === "/") window.location.replace(`/projects/${match[1]}`);
+      const studioAnchors = ["#experience", "#background"];
+      const collectionAnchors: Record<string, string> = { "#other-renders": "other-renders", "#nail-salon": "nail-salon" };
+      if (window.location.pathname === "/" && studioAnchors.includes(window.location.hash)) {
+        window.location.replace(`/studio${window.location.hash}`);
+      }
+      const collection = collectionAnchors[window.location.hash];
+      if (window.location.pathname === "/" && collection) window.location.replace(`/collections/${collection}`);
     };
     redirectLegacyProject();
     window.addEventListener("hashchange", redirectLegacyProject);
@@ -77,7 +86,21 @@ export function PortfolioEnhancements() {
       window.removeEventListener("hashchange", redirectLegacyProject);
       root.classList.remove("js", "rvo");
     };
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("ex-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".ex-project-row, .ex-room-heading, .ex-studio-title").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (activeIndex === null) return;

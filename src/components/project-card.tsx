@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ViewTransition } from "react";
+import type { PortfolioImage } from "@/content/projects";
 
 export type PortfolioCardData = {
   slug: string;
@@ -8,32 +11,27 @@ export type PortfolioCardData = {
   count: string;
   coverImage: string;
   coverAlt: string;
+  preview?: PortfolioImage;
   href: string;
   category: "Residential" | "Commercial" | "Other Works";
 };
 
 export function ProjectCard({ project, index }: { project: PortfolioCardData; index: number }) {
   return (
-    <a aria-label={`View: ${project.name}`} className={`card c${index + 1}`} href={project.href}>
-      <div className="cimg">
-        <Image
-          alt={project.coverAlt}
-          className="project-image"
-          fill
-          loading="lazy"
-          sizes="(max-width: 699px) calc(100vw - 36px), (max-width: 1099px) 45vw, 30vw"
-          src={project.coverImage}
-        />
+    <article className={`ex-project-row ex-row-${index + 1} ${index % 2 ? "ex-reverse" : ""}`}>
+      <Link aria-label={`View ${project.name}`} className="ex-project-image" href={project.href}>
+        <ViewTransition name={`cover-${project.slug}`}>
+          <Image alt={project.coverAlt} fill sizes="(max-width: 760px) 100vw, 65vw" src={project.coverImage} />
+        </ViewTransition>
+        <span aria-hidden="true" className="ex-image-arrow">↗</span>
+      </Link>
+      <div className="ex-project-info">
+        <span className="ex-label">{String(index + 1).padStart(2, "0")} / {project.meta}</span>
+        <h3><Link href={project.href}>{project.name}</Link></h3>
+        <p>{project.count}</p>
+        <Link className="ex-text-link" href={project.href}>View project <span aria-hidden="true">↗</span></Link>
+        {project.preview && <div aria-hidden="true" className="ex-project-preview"><Image alt="" fill sizes="200px" src={project.preview.src} /></div>}
       </div>
-      <div className="cmeta">
-        <span className="n">{project.label}</span>
-        <h3>{project.name}</h3>
-        <span className="t">{project.meta}</span>
-      </div>
-      <div className="cgo">
-        <span>{project.count}</span>
-        <span>View project <b aria-hidden="true">→</b></span>
-      </div>
-    </a>
+    </article>
   );
 }

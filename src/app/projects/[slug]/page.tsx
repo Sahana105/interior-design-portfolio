@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { ProjectDetailTemplate } from "@/components/project-detail-template";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { PortfolioEnhancements } from "@/components/portfolio-enhancements";
 import { featuredProjects } from "@/content/projects";
 
@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <SiteHeader />
       <main><ProjectDetailTemplate index={index} project={featuredProjects[index]} nextProject={featuredProjects[(index + 1) % featuredProjects.length]} previousProject={featuredProjects[(index + featuredProjects.length - 1) % featuredProjects.length]} /></main>
       <PortfolioEnhancements />
-      <footer><div className="wrap"><span>© 2026 Ambika G</span><span>Residential Interior Designer · Bengaluru</span><Link href="/#contact">Contact</Link></div></footer>
+      <SiteFooter />
     </>
   );
 }

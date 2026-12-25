@@ -1,48 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const navigation = [
-  { label: "Home", id: "top" },
-  { label: "About", id: "about" },
-  { label: "Projects", id: "projects" },
-  { label: "Experience", id: "experience" },
-  { label: "Contact", id: "contact" },
+const links = [
+  { label: "Projects", href: "/#projects", section: "projects" },
+  { label: "About", href: "/studio#about", section: "about" },
+  { label: "Experience", href: "/studio#experience", section: "experience" },
+  { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("top");
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const onProject = pathname.startsWith("/projects/");
-
+  const [open, setOpen] = useState(false);
   useEffect(() => {
-    const update = () => {
-      setScrolled(window.scrollY > 24);
-      const current = navigation.filter(({ id }) => {
-        const section = document.getElementById(id);
-        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.35;
-      }).at(-1);
-      if (!onProject) setActive(current?.id ?? "top");
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    window.addEventListener("popstate", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); window.removeEventListener("popstate", update); };
-  }, [onProject]);
-
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
   return (
-    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
-      <div className="wrap bar">
-        <Link aria-label="Ambika G, home" className="logo" href="/#top" onClick={() => setMenuOpen(false)}>Ambika <span>G</span></Link>
-        <button aria-controls="primary-nav" aria-expanded={menuOpen} className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} type="button">{menuOpen ? "Close" : "Menu"}<span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
-        <nav aria-label="Primary" className={menuOpen ? "nav-open" : ""} id="primary-nav">
-          <ul>{navigation.map(({ label, id }) => (
-            <li key={id}><Link aria-current={(onProject ? id === "projects" : active === id) ? "location" : undefined} href={`/#${id}`} onClick={() => setMenuOpen(false)}>{label}</Link></li>
+    <header className="ex-header" id="site-top">
+      <div className="ex-shell ex-header-inner">
+        <Link aria-label="Ambika G, home" className="ex-brand" href="/" onClick={() => setOpen(false)}>Ambika G</Link>
+        <span className="ex-header-role">Interior portfolio</span>
+        <button aria-controls="ex-navigation" aria-expanded={open} className="ex-menu" onClick={() => setOpen(!open)} type="button">{open ? "Close −" : "Menu +"}</button>
+        <nav aria-label="Primary" className={open ? "ex-nav is-open" : "ex-nav"} id="ex-navigation">
+          <ul>{links.map((link) => (
+            <li key={link.href}><Link aria-current={(link.section === "projects" && (pathname.startsWith("/projects/") || pathname.startsWith("/collections/"))) ? "page" : undefined} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link></li>
           ))}</ul>
         </nav>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
+import "./exhibition.css";
 
 const forum = localFont({
   src: "./fonts/Forum-Regular.ttf",
