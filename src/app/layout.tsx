@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Forum } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const forum = Forum({
+const forum = localFont({
+  src: "./fonts/Forum-Regular.ttf",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-forum",
   display: "swap",
 });
